@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookmarker</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container my-5">
+        <header class="text-center mb-5">
+            <h1 class="main-title">Bookmarker</h1>
+        </header>
+        <section class="bookmark-input p-4">
+            <h2 class="sub-title text-center mb-4">
+                <i class="fas fa-bookmark"></i> Bookmark your favorite sites <i class="fas fa-bookmark"></i>
+            </h2>
+            <form id="bookmarkForm">
+                <div class="form-group mb-4">
+                    <label for="siteName" class="input-label"><i class="fas fa-file-signature"></i> Site Name</label>
+                    <input type="text" id="siteName" class="form-control" placeholder="Bookmark Name" required>
+                    <i class="fas fa-info-circle info-icon"></i>
+                </div>
+                <div class="form-group mb-4">
+                    <label for="siteUrl" class="input-label"><i class="fas fa-link"></i> Site URL</label>
+                    <input type="text" id="siteUrl" class="form-control" placeholder="Website URL" required>
+                    <i class="fas fa-info-circle info-icon"></i>
+                    
+                    <div id="validationMessage" class="validation-error"></div>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="btn btn-submit" id="submitBtn">Submit</button>
+                </div>
+            </form>
+        </section>
+        <div class="modal-overlay" id="validationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="traffic-lights">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <button type="button" class="close-btn" id="closeModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4>Site Name or Url is not valid, Please follow the rules below :
+                    Site name must contain at least 3 characters
+Site URL must be a valid one</h4>
+                <ul id="errorList">
+                    </ul>
+            </div>
+        </div>
+    </div>
+        <section class="bookmarks-output mt-5 p-4">
+            <h2 class="sub-title text-center mb-4">Your Bookmarks</h2>
+            <table class="table table-striped w-100">
+                <thead>
+                    <tr>
+                        <th>Index</th>
+                        <th>Website Name</th>
+                        <th>Visit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody id="bookmarksList">
+                    </tbody>
+            </table>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
